@@ -1,0 +1,43 @@
+{
+ "_about": "Kinetic Cards: talking head broken by full-screen branded cards (numbers, 2-5 words, keyword highlight). Tips, lists, service ads. Refs R01 R02 R04 R06 R10 R12 R13. (A style is a MENU item: scenes may use others; see references/motion-styles.md)",
+ "_title": "Kinetic Cards: كروت موشن",
+ "_desc": "المتكلم قدام الكاميرا، وكل 5-8 ثواني بيدخل كارت موشن بملء الشاشة بلون العميل: رقم كبير أو 2-5 كلمات والكلمة المهمة متظلّلة. كابشن في بوكس وصوت كتير (rich).",
+ "_when": "نصايح، قوايم '3 حاجات لازم تعرفها'، إعلانات خدمات، أي كلام مقسّم لنقط.",
+ "captions": {
+  "look": "box",
+  "maxWords": 4,
+  "size": 62,
+  "overCards": false
+ },
+ "zoom": {
+  "snap": 1.1
+ },
+ "max_gap": 5.0,
+ "max_transitions": 5,
+ "grain": 1,
+ "sfx_density": 1.0,
+ "sfx_gain_db": {
+  "whoosh": -12,
+  "pop": -14,
+  "impact": -9,
+  "tick": -16,
+  "ui": -15,
+  "riser": -16
+ },
+ "preferred_beats": [
+  "title",
+  "kinetic",
+  "chips",
+  "counter",
+  "cta"
+ ],
+ "card_every_s": [
+  5,
+  8
+ ],
+ "sound": {
+  "density": "rich",
+  "bed": "none",
+  "bed_gain_db": -40
+ }
+}

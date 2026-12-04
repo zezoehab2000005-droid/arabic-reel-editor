@@ -1,0 +1,87 @@
+{
+  "manifestVersion": 5,
+  "id": "com.locanda.reels.panel",
+  "name": "Locanda Reels",
+  "version": "1.2.0",
+  "main": "index.html",
+  "host": {
+    "app": "premierepro",
+    "minVersion": "25.6.0"
+  },
+  "icons": [
+    {
+      "width": 48,
+      "height": 48,
+      "path": "icons/plugin.png",
+      "scale": [
+        1,
+        2
+      ],
+      "theme": [
+        "all"
+      ],
+      "species": [
+        "pluginList"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "locandaReels",
+      "label": {
+        "default": "Locanda Reels"
+      },
+      "minimumSize": {
+        "width": 280,
+        "height": 360
+      },
+      "maximumSize": {
+        "width": 2400,
+        "height": 3000
+      },
+      "preferredDockedSize": {
+        "width": 380,
+        "height": 720
+      },
+      "preferredFloatingSize": {
+        "width": 440,
+        "height": 780
+      },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/panel.png",
+          "scale": [
+            1,
+            2
+          ],
+          "theme": [
+            "all"
+          ],
+          "species": [
+            "chrome"
+          ]
+        }
+      ]
+    }
+  ],
+  "requiredPermissions": {
+    "network": {
+      "domains": "all"
+    },
+    "launchProcess": {
+      "schemes": [
+        "locanda",
+        "http"
+      ],
+      "extensions": []
+    },
+    "localFileSystem": "request",
+    "webview": {
+      "allow": "yes",
+      "domains": "all"
+    }
+  }
+}

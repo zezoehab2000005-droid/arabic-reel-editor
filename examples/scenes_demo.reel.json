@@ -1,0 +1,304 @@
+{
+ "title": "TEST - 4 أخطاء في الإعلان",
+ "style": "A",
+ "brand": "03_plan/brand.json",
+ "takes": [
+  {
+   "a": 0.28,
+   "b": 6.7,
+   "note": "hook + point 1"
+  },
+  {
+   "a": 6.7,
+   "b": 9.95,
+   "note": "point 2"
+  },
+  {
+   "a": 10.05,
+   "b": 13.45,
+   "note": "point 3"
+  },
+  {
+   "a": 13.5,
+   "b": 16.7,
+   "note": "point 4"
+  },
+  {
+   "a": 17.28,
+   "b": 19.67,
+   "note": "payoff"
+  }
+ ],
+ "captions": {
+  "look": "pop",
+  "maxWords": 3,
+  "maxChars": 16,
+  "fixes": {
+   "إزاي": "ازاي"
+  }
+ },
+ "zoom": [
+  {
+   "t": 0.0,
+   "to": 1.0
+  },
+  {
+   "t": 16.2,
+   "to": 1.2,
+   "dur": 1.2,
+   "ease": "power1.inOut"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0.15,
+   "dur": 2.6,
+   "type": "title",
+   "text": "إعلان *فاشل* ؟"
+  },
+  {
+   "t": 2.9,
+   "dur": 3.6,
+   "type": "scene",
+   "bg": "paper",
+   "light": true,
+   "camera": [
+    {
+     "t": 0.0,
+     "scale": 1.0
+    },
+    {
+     "t": 1.4,
+     "scale": 1.22,
+     "x": -60,
+     "y": 90,
+     "dur": 1.6
+    }
+   ],
+   "items": [
+    {
+     "id": "ph",
+     "prop": "phone",
+     "x": 540,
+     "y": 1010,
+     "size": 560,
+     "at": 0.15,
+     "in": "rise",
+     "idle": "float",
+     "rot": -4
+    },
+    {
+     "id": "mg",
+     "prop": "megaphone",
+     "x": 250,
+     "y": 760,
+     "size": 300,
+     "at": 0.55,
+     "in": "pop",
+     "idle": "wiggle",
+     "rot": -12
+    },
+    {
+     "id": "cr",
+     "prop": "cross",
+     "x": 830,
+     "y": 700,
+     "size": 210,
+     "at": 0.9,
+     "in": "spin",
+     "idle": "pulse"
+    },
+    {
+     "id": "t1",
+     "text": "*خطوط* كتير",
+     "x": 540,
+     "y": 330,
+     "size": 170,
+     "w": 960,
+     "at": 0.2,
+     "in": "slam"
+    },
+    {
+     "id": "t2",
+     "text": "في إعلان واحد",
+     "x": 540,
+     "y": 520,
+     "size": 100,
+     "w": 900,
+     "at": 0.55,
+     "in": "rise",
+     "weight": 700
+    },
+    {
+     "link": [
+      "mg",
+      "ph"
+     ],
+     "at": 1.2,
+     "dur": 0.6,
+     "curve": -90
+    }
+   ],
+   "out": "whip"
+  },
+  {
+   "t": 7.0,
+   "dur": 3.2,
+   "type": "scene",
+   "bg": "grid",
+   "camera": {
+    "from": 1.0,
+    "to": 1.12
+   },
+   "items": [
+    {
+     "id": "a",
+     "prop": "laptop",
+     "x": 250,
+     "y": 760,
+     "size": 330,
+     "at": 0.1,
+     "in": "left",
+     "idle": "float"
+    },
+    {
+     "id": "b",
+     "prop": "chart",
+     "x": 820,
+     "y": 720,
+     "size": 300,
+     "at": 0.25,
+     "in": "right",
+     "idle": "sway"
+    },
+    {
+     "id": "c",
+     "prop": "bulb",
+     "x": 230,
+     "y": 1280,
+     "size": 270,
+     "at": 0.4,
+     "in": "drop",
+     "idle": "pulse"
+    },
+    {
+     "id": "d",
+     "prop": "star",
+     "x": 860,
+     "y": 1240,
+     "size": 250,
+     "at": 0.55,
+     "in": "spin",
+     "idle": "spin"
+    },
+    {
+     "id": "e",
+     "prop": "coin",
+     "x": 540,
+     "y": 1010,
+     "size": 300,
+     "at": 0.7,
+     "in": "pop",
+     "idle": "float"
+    },
+    {
+     "id": "f",
+     "prop": "heart",
+     "x": 540,
+     "y": 1560,
+     "size": 210,
+     "at": 0.85,
+     "in": "pop",
+     "idle": "pulse"
+    },
+    {
+     "id": "t",
+     "text": "عناصر *كتير* جنب بعض",
+     "x": 540,
+     "y": 330,
+     "size": 130,
+     "w": 940,
+     "at": 0.15,
+     "in": "rise"
+    }
+   ],
+   "out": "whip"
+  },
+  {
+   "t": 12.6,
+   "dur": 2.8,
+   "type": "scene",
+   "bg": "flood",
+   "c1": "accent",
+   "items": [
+    {
+     "id": "n",
+     "counter": {
+      "to": 70,
+      "suffix": "%",
+      "dur": 1.1
+     },
+     "x": 540,
+     "y": 760,
+     "size": 330,
+     "at": 0.1,
+     "in": "slam"
+    },
+    {
+     "id": "p",
+     "prop": "person",
+     "x": 300,
+     "y": 1330,
+     "size": 360,
+     "at": 0.5,
+     "in": "rise",
+     "idle": "float"
+    },
+    {
+     "id": "d",
+     "prop": "document",
+     "x": 790,
+     "y": 1330,
+     "size": 340,
+     "at": 0.7,
+     "in": "pop",
+     "idle": "wiggle",
+     "rot": 6
+    },
+    {
+     "id": "t",
+     "text": "مش *هيقروا* إعلانك",
+     "x": 540,
+     "y": 1010,
+     "size": 110,
+     "w": 960,
+     "at": 0.35,
+     "in": "rise",
+     "color": "dark"
+    },
+    {
+     "link": [
+      "p",
+      "d"
+     ],
+     "at": 1.0,
+     "dur": 0.5,
+     "curve": 60,
+     "color": "dark"
+    }
+   ],
+   "out": "fade"
+  },
+  {
+   "t": 16.4,
+   "dur": 2.3,
+   "type": "cta",
+   "handle": "@locandaprod",
+   "text": "تابع"
+  }
+ ],
+ "transitions": [],
+ "sfx": [],
+ "music": null,
+ "outro_hold": 0.4
+}

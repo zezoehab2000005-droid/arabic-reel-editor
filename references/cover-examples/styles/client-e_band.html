@@ -1,0 +1,15 @@
+<!-- Client E cover style band: A «الشريط» (approved 2026-11-02): the speaker big, a turned accent chip, a huge two-line headline. From the Client E Trial board (06_render/cover/styles/_board_all.jpg). -->
+<script>
+function build() {
+  speaker(P ? 440 : 520, 560, P ? 250 : 330);
+  topfade(); fade(P ? 700 : 820);
+  add("", {left: 0, right: 0, top: 0, height: "8px", background: "var(--accent)"});
+  if (C.eyebrow) { const e = add(`<span class="tag" style="background:var(--accent);color:var(--accentInk);font-size:66px;line-height:1.25;padding:${EN ? "14px 26px 10px" : "4px 30px 10px"}">${esc(C.eyebrow)}</span>`,
+    {[side]: "90px", top: px(P ? 770 : 900), transform: `rotate(${3 * sgn}deg)`, transformOrigin: side + " center"}, L); }
+  const h = head(P ? 880 : 1030, EN ? 158 : 170, EN ? .86 : .98);
+  if (P) { const y = h.offsetTop + h.offsetHeight + 40; product(y, 900); }
+  else if (C.sub) add(marked(C.sub), {[side]: "90px", [other]: "80px", top: px(h.offsetTop + h.offsetHeight + 34), textAlign: side,
+    fontWeight: 700, fontSize: "46px", color: "rgba(255,255,255,.82)"}, L);
+  mark(P ? 1610 : 1560);
+}
+</script>

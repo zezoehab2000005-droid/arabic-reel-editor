@@ -1,0 +1,71 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- Locanda reel cover, 1080x1920 (references/cover-photo.md). cover.py fills window.COVER from 03_plan/cover.json + the client's
+     cover.json + brand.json; do not edit this copy per reel. First approved layout: Client A "الأرقام بتقول حاجة مختلفة"
+     (Locanda X AboBakr.pdf, cover 2). Layers, back to front: real background graded dark -> one glow on the place / object ->
+     the speaker cut-out -> title (white line with the key word in the accent + the big number) -> ONE glass chip of two spoken
+     numbers. Title + chip stay inside y 240-1680 (3:4 profile grid). -->
+<style>
+/*FONTS*/
+:root{--bg:#08111D;--panel:15,26,43;--ink:#F2F5F8;--label:#A9C7E2;--key:#5B8DB8;--num:#5B8DB8;--win:#5B8DB8;--glow:91,141,184}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden}
+body{position:relative;font-family:CL,CA,sans-serif;color:var(--ink)}
+.bgimg{position:absolute;inset:0;background-position:center;background-size:cover}
+.tint{position:absolute;inset:0;background:rgb(var(--panel));mix-blend-mode:color;opacity:.6}
+.blobs{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(var(--glow),.35),transparent 45%),radial-gradient(circle at 85% 70%,rgba(var(--glow),.25),transparent 40%)}
+.dark{position:absolute;inset:0;background:
+  radial-gradient(ellipse 75% 55% at 60% 42%,rgba(0,0,0,0) 0%,rgba(0,0,0,.4) 70%,rgba(0,0,0,.7) 100%),
+  linear-gradient(180deg,rgba(var(--panel),.85) 0%,rgba(var(--panel),.25) 22%,rgba(var(--panel),.1) 45%,rgba(var(--panel),.55) 75%,rgba(var(--panel),.95) 100%)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(var(--glow),.42) 0%,rgba(var(--glow),.16) 55%,rgba(var(--glow),0) 72%)}
+.ring{position:absolute;border-radius:50%;border:2px dashed rgba(var(--glow),.75)}
+.pill{position:absolute;text-align:center;padding:12px 26px 14px;border-radius:40px;white-space:nowrap;transform:translateX(-50%);
+  background:rgba(var(--panel),.78);border:1.5px solid rgba(var(--glow),.55);font:700 30px CA}
+.speaker{position:absolute;filter:drop-shadow(0 0 36px rgba(var(--glow),.22))}
+/* the stage's light on him: cool at the top, sinking into the stage colour at the bottom (masked by his own silhouette) */
+.stint{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%;
+  background:linear-gradient(180deg,rgba(var(--glow),.14) 0%,rgba(var(--panel),.12) 50%,rgba(var(--panel),.3) 100%)}
+/* the floor: the speaker sinks into the stage colour (whatever desk / hands are in the frame), fixed on the cover, under the chip */
+.floor{position:absolute;left:0;right:0;top:1360px;bottom:0;
+  background:linear-gradient(180deg,rgba(var(--panel),0) 0%,rgba(var(--panel),.72) 40%,rgba(var(--panel),.97) 78%,rgba(var(--panel),1) 100%)}
+.title{position:absolute;top:285px;left:40px;right:40px;text-align:center}
+.l1{font:900 112px/1.1 CA;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.l1 .k{color:var(--key)}
+.l2{font:900 190px/1.05 CL,CA;color:var(--num);text-shadow:0 0 40px rgba(0,0,0,.35),0 6px 30px rgba(0,0,0,.5)}
+.l2.t{font-size:112px;line-height:1.1;font-family:CA}
+.l2.ar{line-height:1.35}   /* "390 ألف": the hamza rose into line 1 at 1.05 */
+.chip{position:absolute;left:560px;top:1455px;width:460px;display:flex;justify-content:space-around;padding:26px 10px 24px;
+  border-radius:28px;background:rgba(var(--panel),.72);border:1.5px solid rgba(var(--glow),.45);
+  backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.chip>div{text-align:center;padding:0 8px}
+.v{font:800 58px/1 CL,CA;display:block;white-space:nowrap}
+.v.w{color:var(--win)}
+.kk{font:700 26px/1.2 CA;color:var(--label);display:block;margin-top:12px;white-space:nowrap}
+.sep{width:1.5px;background:rgba(var(--glow),.35)}
+.credit{position:absolute;left:36px;bottom:26px;font:400 17px CL;color:rgba(255,255,255,.4);direction:ltr}
+</style></head><body>
+<script>
+/*DATA*/
+const C = window.COVER || {}, b = document.body, R = document.documentElement.style;
+for (const [k, v] of Object.entries(C.colors || {})) R.setProperty("--" + k, v);
+const add = (cls, html, css) => { const e = document.createElement("div"); e.className = cls; if (html) e.innerHTML = html; Object.assign(e.style, css || {}); b.appendChild(e); return e; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+if (C.bg) add("bgimg", "", {backgroundImage: `url("${C.bg.src}")`, filter: C.bg.filter || "grayscale(.88) brightness(.58)",
+                          backgroundSize: C.bg.size || "cover", backgroundPosition: C.bg.pos || "center"});
+else add("blobs");
+add("tint"); add("dark");
+if (C.glow) { const {x, y, r = 220} = C.glow;
+  add("glow", "", {left: x - r + "px", top: y - r + "px", width: 2 * r + "px", height: 2 * r + "px"});
+  add("ring", "", {left: x - r * .7 + "px", top: y - r * .7 + "px", width: r * 1.4 + "px", height: r * 1.4 + "px"}); }
+if (C.extra) b.insertAdjacentHTML("beforeend", C.extra);
+if (C.pill) add("pill", esc(C.pill.text), {left: C.pill.x + "px", top: C.pill.y + "px"});
+if (C.speaker) { const i = document.createElement("img"); i.className = "speaker"; i.src = C.speaker.src;
+  Object.assign(i.style, {left: C.speaker.left + "px", top: C.speaker.top + "px", width: C.speaker.width + "px"}); b.appendChild(i);
+  add("stint", "", {left: C.speaker.left + "px", top: C.speaker.top + "px", width: C.speaker.width + "px", height: C.speaker.height + "px",
+                    webkitMaskImage: `url("${C.speaker.src}")`, maskImage: `url("${C.speaker.src}")`}); }
+add("floor");
+const l1 = esc(C.line1 || "").split(" ").map(w => (C.key || []).includes(w) ? `<span class="k">${w}</span>` : w).join(" ");
+add("title", `<div class="l1">${l1}</div>` + (C.big ? (/[؀-ۿ]/.test(C.big) ? `<div class="l2 ar" dir="rtl">` : `<div class="l2"${/\d/.test(C.big) ? ' dir="ltr"' : ' '}>`) + `${esc(C.big)}</div>` : C.line2 ? `<div class="l2 t">${esc(C.line2)}</div>` : ""));
+if ((C.chip || []).length) add("chip", C.chip.map(c => `<div><span class="v${c.win ? " w" : ""}">${esc(c.v)}</span><span class="kk">${esc(c.k)}</span></div>`).join('<div class="sep"></div>'));
+if (C.credit) add("credit", esc(C.credit));
+</script>
+</body></html>

@@ -1,0 +1,85 @@
+{
+ "_about": "Copy this folder to clients/<client>/ and fill it. Fonts: '@kit/fonts/..' = the skill's bundled OFL fonts, or put the client's woff2 files next to this file.",
+ "name": "CLIENT",
+ "handle": "@client",
+ "colors": {
+  "bg1": "#0e3b2a",
+  "bg2": "#06180f",
+  "blob1": "#1f7a52",
+  "blob2": "#2f5d8a",
+  "accent": "#f5d547",
+  "accentInk": "#0b1a12",
+  "ink": "#ffffff",
+  "muted": "#b9d8c7",
+  "capInk": "#ffffff",
+  "capBg": "rgba(8,12,10,.62)"
+ },
+ "fonts": {
+  "display": {
+   "family": "Alexandria",
+   "faces": [
+    {
+     "weight": 400,
+     "file": "@kit/fonts/alexandria-arabic-400-normal.woff2"
+    },
+    {
+     "weight": 700,
+     "file": "@kit/fonts/alexandria-arabic-700-normal.woff2"
+    },
+    {
+     "weight": 800,
+     "file": "@kit/fonts/alexandria-arabic-800-normal.woff2"
+    },
+    {
+     "weight": 900,
+     "file": "@kit/fonts/alexandria-arabic-900-normal.woff2"
+    }
+   ]
+  },
+  "body": {
+   "family": "Readex Pro",
+   "faces": [
+    {
+     "weight": 500,
+     "file": "@kit/fonts/readex-pro-arabic-500-normal.woff2"
+    },
+    {
+     "weight": 700,
+     "file": "@kit/fonts/readex-pro-arabic-700-normal.woff2"
+    }
+   ]
+  },
+  "latin": {
+   "family": "Alexandria Latin",
+   "faces": [
+    {
+     "weight": 400,
+     "file": "@kit/fonts/alexandria-latin-400-normal.woff2"
+    },
+    {
+     "weight": 700,
+     "file": "@kit/fonts/alexandria-latin-700-normal.woff2"
+    },
+    {
+     "weight": 800,
+     "file": "@kit/fonts/alexandria-latin-800-normal.woff2"
+    },
+    {
+     "weight": 900,
+     "file": "@kit/fonts/alexandria-latin-900-normal.woff2"
+    }
+   ]
+  }
+ },
+ "logo": "",
+ "tone": "واثق، مباشر، مصري",
+ "english_subline": false,
+ "do": [
+  "accent only on the one keyword",
+  "numbers always animated"
+ ],
+ "dont": [
+  "no gradients on text",
+  "no emoji"
+ ]
+}

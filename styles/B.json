@@ -1,0 +1,44 @@
+{
+ "_about": "Podcast Data: seated interview, few cuts, boxed captions, animated counters for every number, rare full cards. Interviews, expert talks, client stories. Refs R03 R15. (A style is a MENU item: scenes may use others; see references/motion-styles.md)",
+ "_title": "Podcast Data: قعدة وأرقام",
+ "_desc": "قعدة هادية بقطع قليل (transitions قليلة جداً)، كابشن في بوكس، وعدّاد أرقام متحرك لكل رقم، وكارت كامل نادر كل 6-10 ثواني. الصوت هادي.",
+ "_when": "حوارات، كلام خبرا ودكاترة، قصص نجاح عملا، أي ريل مبني على أرقام ومصداقية.",
+ "captions": {
+  "look": "box",
+  "maxWords": 4,
+  "size": 58,
+  "overCards": true
+ },
+ "zoom": {
+  "snap": 1.08
+ },
+ "max_gap": 8.0,
+ "max_transitions": 2,
+ "grain": 1,
+ "sfx_density": 0.6,
+ "sfx_gain_db": {
+  "whoosh": -15,
+  "pop": -16,
+  "impact": -11,
+  "tick": -18,
+  "ui": -17,
+  "riser": -18
+ },
+ "preferred_beats": [
+  "title",
+  "counter",
+  "lowerthird",
+  "cta"
+ ],
+ "card_every_s": [
+  6,
+  10
+ ],
+ "sound": {
+  "density": "normal",
+  "bed": "none",
+  "bed_gain_db": -40,
+  "master_db": -2,
+  "_note": "2026-10-06 sound audit: calmer corporate styles sit 2 dB under the v1.0 tier targets (Locanda's own past reels are 3-6 dB subtler than the new references)"
+ }
+}

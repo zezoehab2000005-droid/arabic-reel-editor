@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg:#082E34; --card:#0E3D44; --line:#1E5A62; --ink:#F3EBDD; --sub:#9FC3C2; --acc:#3ED1D6; --amber:#F0A24A; --bad:#FF6B6B; }
+  body { background:var(--bg); color:var(--ink); font-family:"Segoe UI", Tahoma, sans-serif; font-size:13px; margin:0; padding:10px; text-align:right; overflow-x:hidden; }
+  * { box-sizing:border-box; max-width:100%; }
+  h2 { font-size:14px; margin:0 0 8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:10px; }
+  .row { display:flex; flex-direction:row-reverse; gap:6px; align-items:center; flex-wrap:wrap; }
+  .sub { color:var(--sub); font-size:12px; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--bad); display:inline-block; }
+  .dot.on { background:var(--acc); }
+  button { background:#14525A; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
+  button.pri { background:var(--acc); color:#05262B; border-color:var(--acc); font-weight:600; }
+  button:disabled { opacity:.45; }
+  select, input { text-align:right; width:100%; background:#062328; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:5px; font-size:12px; flex:1; min-width:0; }
+  .reel { display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-top:1px solid var(--line); }
+  .reel:first-child { border-top:0; }
+  .reel b { font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #log { white-space:pre-wrap; font-size:11px; color:var(--sub); max-height:160px; overflow:auto; }
+  #full { display:none; height:70vh; }
+  webview { width:100%; height:100%; border:0; }
+  .hide { display:none; }
+  ul { margin:6px 0; padding:0; list-style:none; }
+</style>
+</head>
+<body>
+  <div class="card row" style="justify-content:space-between">
+    <div class="row"><span id="dot" class="dot"></span><b>Locanda Reels</b><span id="state" class="sub">بيدوّر على المحرك...</span></div>
+    <div class="row">
+      <button id="start" class="hide">شغّل المحرك</button>
+      <button id="toggle">الواجهة الكاملة</button>
+    </div>
+  </div>
+
+  <div id="full" class="card"><webview id="wv" src="about:blank"></webview></div>
+
+  <div id="native">
+    <div class="card">
+      <h2>ريل جديد من التايملاين</h2>
+      <div class="sub" style="margin-bottom:6px">اختار كليب المتكلم على التايملاين، وبعدين ابعته.</div>
+      <div class="row" style="margin-bottom:6px"><select id="client"></select></div>
+      <div class="row" style="margin-bottom:6px"><input id="title" placeholder="اسم الريل (اختياري)"></div>
+      <button id="send" class="pri">ابعت الكليب المختار</button>
+    </div>
+
+    <div class="card">
+      <h2>ريلز جاهزة لبريمير</h2>
+      <div id="reels" class="sub">...</div>
+    </div>
+
+    <div class="card">
+      <h2>زامن تعديلاتي</h2>
+      <div class="sub" style="margin-bottom:6px">افتح سيكوانس الريل اللي اتعمله import من هنا، عدّل براحتك، وبعدين:</div>
+      <div class="row">
+        <button id="check">شوف التعديلات</button>
+        <button id="apply" class="pri" disabled>طبّقها على الريل</button>
+      </div>
+      <div id="diff" class="sub"></div>
+    </div>
+
+    <div class="card"><div id="log"></div></div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

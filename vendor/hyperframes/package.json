@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "hyperframes": "0.8.114"
+  },
+  "_npx": {
+    "packages": [
+      "hyperframes@0.8.114"
+    ]
+  }
+}

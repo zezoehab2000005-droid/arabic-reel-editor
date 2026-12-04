@@ -1,0 +1,26 @@
+<!-- Client C cover idea «صناديق العميل» (her yellow boxes): her own Instagram language, straight text boxes, one per word like her
+     captions, staggered, the last line in a white box. Behind her: the brand's real film (media "desert", graded dark and warm),
+     the product name as a giant outline ("big"), and with media "flag" the flag whole above her head. For any reel of hers. -->
+<script>
+function build() {
+  scene((C.media || {}).desert, {dim: .3, sat: .85, tint: .25, vig: .75});
+  if (C.big) ghost(C.big, {left: "-60px", right: "-60px", top: "560px", textAlign: "center", fontWeight: 900, fontSize: "300px", lineHeight: 1,
+    direction: "ltr", opacity: .45}, "var(--accent)", 3);
+  const sp = img(C.cut.src, {...place(C.cut, 280, 540, flagRoom() + HAIR * 280 * C.cut.h / C.cut.w), filter: "contrast(1.05) saturate(1.03) drop-shadow(0 20px 40px rgba(0,0,0,.6))"});
+  flagWash();
+  fadeOut(sp, FACE.chin - 10, FACE.chin + 180);
+  add("", {left: 0, right: 0, top: px(FACE.chin - 80), bottom: 0, background: "linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72) 30%,rgba(0,0,0,.6))"});
+  const box = (t, css, sz, extra = "") => `<span class="tag" style="${css};font-size:${sz}px;line-height:1.28;padding:${EN ? "8px 24px 0" : "0 24px 14px"};box-shadow:none;${extra}">${t}</span>`;
+  const words = (C.line1 || "").split(" ").filter(Boolean);
+  const row1 = words.map((w, i) => box(esc(w), i % 2 ? "background:#fff;color:#0b0b0b" : "background:var(--accent);color:var(--accentInk)", i % 2 ? 128 : 112,
+    `transform:translateY(${i % 2 ? 16 : 0}px)`)).join("");
+  const row2 = C.line2 ? box(esc(C.line2).split(" ").map(w => keys.includes(strip(w)) ? `<span style="color:var(--accent);background:var(--bg);padding:0 12px">${w}</span>` : w).join(" "),
+    "background:#fff;color:#0b0b0b", 96) : "";
+  const st = add((C.eyebrow ? `<div>${box(esc(C.eyebrow), "background:transparent;color:var(--accent);border:3px solid var(--accent)", 44)}</div>` : "")
+    + `<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;max-width:900px">${row1}</div><div style="margin-top:20px">${row2}</div>`
+    + (C.sub ? `<div style="font-weight:700;font-size:36px;color:rgba(255,255,255,.8);margin-top:24px">${esc(C.sub)}</div>` : ""),
+    {[side]: px(LIM.x0 + 10), [other]: px(1080 - LIM.x1 + 20), top: px(FACE.chin + 10), display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "12px"}, L);
+  fitBox(st);
+  mark(1600);
+}
+</script>

@@ -1,0 +1,114 @@
+{
+ "title": "TEST - 4 أخطاء في الإعلان",
+ "style": "A",
+ "brand": "03_plan/brand.json",
+ "takes": [
+  {
+   "a": 0.28,
+   "b": 6.7,
+   "note": "hook + point 1"
+  },
+  {
+   "a": 6.7,
+   "b": 9.95,
+   "note": "point 2"
+  },
+  {
+   "a": 10.05,
+   "b": 13.45,
+   "note": "point 3"
+  },
+  {
+   "a": 13.5,
+   "b": 16.7,
+   "note": "point 4"
+  },
+  {
+   "a": 17.28,
+   "b": 19.67,
+   "note": "payoff"
+  }
+ ],
+ "captions": {
+  "fixes": {
+   "إزاي": "ازاي"
+  }
+ },
+ "zoom": [
+  {
+   "t": 0.0,
+   "to": 1.0
+  },
+  {
+   "t": 16.2,
+   "to": 1.2,
+   "dur": 1.2,
+   "ease": "power1.inOut"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0.15,
+   "dur": 2.2,
+   "type": "title",
+   "text": "إعلان *فاشل* ؟"
+  },
+  {
+   "t": 2.45,
+   "dur": 3.6,
+   "type": "kinetic",
+   "number": "1",
+   "lines": [
+    "*خطوط* كتير",
+    "في إعلان واحد"
+   ],
+   "sub": "too many fonts"
+  },
+  {
+   "t": 6.9,
+   "dur": 3.0,
+   "type": "chips",
+   "title": "عناصر *كتير*",
+   "items": [
+    "أيقونات",
+    "صور",
+    "أشكال"
+   ]
+  },
+  {
+   "t": 9.95,
+   "dur": 2.4,
+   "type": "broll",
+   "src": "04_assets/broll/B01.mp4",
+   "caption": "اللوجو *مستخبي*"
+  },
+  {
+   "t": 12.6,
+   "dur": 2.6,
+   "type": "counter",
+   "value": 70,
+   "suffix": "%",
+   "label": "من الناس *مش هتقرا* إعلانك"
+  },
+  {
+   "t": 16.4,
+   "dur": 2.3,
+   "type": "cta",
+   "handle": "@locandaprod",
+   "text": "تابع"
+  }
+ ],
+ "transitions": [
+  {
+   "t": 2.45,
+   "type": "flash"
+  },
+  {
+   "t": 9.95,
+   "type": "whip"
+  }
+ ],
+ "sfx": [],
+ "music": null,
+ "outro_hold": 0.4
+}

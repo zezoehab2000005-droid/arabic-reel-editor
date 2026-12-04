@@ -1,0 +1,23 @@
+<!-- Client E cover style quote: B the speaker in a framed grayscale photo, the spoken reaction huge, one line under it. From the Client E Trial board (06_render/cover/styles/_board_all.jpg). -->
+<script>
+function build() {
+  add("", {inset: 0, background: "radial-gradient(70% 42% at 50% 36%,var(--bg1) 0%,var(--bg) 85%)"});
+  const box = add("", {left: "130px", right: "130px", top: "300px", height: "780px", overflow: "hidden", borderRadius: "6px", background: "var(--bg1)"});
+  const src = C.frame && C.frame.dark ? C.frame : C.cut, s = 400 / src.w, i = document.createElement("img");
+  i.src = src.src; Object.assign(i.style, {position: "absolute", left: px(410 - (src.x + src.w / 2) * s), top: px(150 - src.y * s), width: px(src.cw * s),
+    filter: "grayscale(1) contrast(1.22) brightness(1.08)"}); box.appendChild(i);
+  const f = document.createElement("div"); Object.assign(f.style, {position: "absolute", left: 0, right: 0, bottom: 0, height: "260px",
+    background: "linear-gradient(rgba(0,0,0,0),var(--bg1))"}); box.appendChild(f);
+  add("", {left: "130px", right: "130px", top: "300px", height: "780px", border: "4px solid var(--accent)", borderRadius: "6px"});
+  add(`<span class="deco" style="font-family:Georgia,serif;font-weight:900;font-size:170px;line-height:1;color:var(--accentInk);transform:translateY(42px)">&rdquo;</span>`,
+    {[side]: "90px", top: "300px", width: "100px", height: "100px", background: "var(--accent)", borderRadius: "4px", display: "flex",
+     alignItems: "center", justifyContent: "center", overflow: "hidden"});
+  const q = add(`<span class="line">${marked(C.quote || C.line1)}</span>`, {left: "80px", right: "80px", top: "1070px", textAlign: "center",
+    fontWeight: 900, fontSize: "150px", lineHeight: 1.15, textShadow: "0 10px 40px rgba(0,0,0,.6)"}, L); fit(q, 920);
+  const y = q.offsetTop + q.offsetHeight + 20, sub = C.quote ? (C.sub || [C.line1, C.line2].filter(Boolean).join(" ")) : (C.sub || C.line2);
+  const u = add(`<span class="line">${marked(sub)}</span>`, {left: "80px", right: "80px", top: px(y), textAlign: "center", fontWeight: 800,
+    fontSize: "66px", lineHeight: 1.3}, L); fit(u, 920);
+  add("", {left: "470px", width: "140px", top: px(u.offsetTop + u.offsetHeight + 26), height: "6px", background: "var(--accent)"});
+  mark(1560);
+}
+</script>

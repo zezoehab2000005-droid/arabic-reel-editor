@@ -1,0 +1,30 @@
+<!-- Client C cover idea «كرت المواصفات» (the reviewer's card): she is a car reviewer and a WWCOTY judge, so the cover reads like
+     her verdict from the driver's seat: the brand's real cockpit behind her (media "cockpit", soft and dark), the claim as an
+     outline line over a solid accent line, and ONE card of three spoken specs ("chip"). With media "flag": the flag whole above
+     her head. For reviews / comparisons. -->
+<script>
+function build() {
+  scene((C.media || {}).cockpit, {dim: .28, blur: 2, tint: .25, vig: .8});
+  const sp = img(C.cut.src, {...place(C.cut, 280, 540, flagRoom() + HAIR * 280 * C.cut.h / C.cut.w), filter: "contrast(1.05) drop-shadow(0 16px 30px rgba(0,0,0,.55))"});
+  flagWash();
+  fadeOut(sp, FACE.chin - 20, FACE.chin + 200);
+  add("", {left: 0, right: 0, top: px(FACE.chin - 80), bottom: 0, background: "linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7) 35%,rgba(0,0,0,.55))"});
+  const h = add(`<span class="line" style="font-size:130px;line-height:1.05;color:transparent;-webkit-text-stroke:3px #fff">${esc(C.line1 || "")}</span>`
+      + `<span class="line" style="font-size:104px;line-height:1.15;color:var(--accent)">${esc(C.line2 || "")}</span>`,
+    {left: "80px", right: "80px", top: px(FACE.chin), textAlign: "center", fontWeight: 900}, L);
+  fit(h, 920);
+  const ch = C.chip || [];
+  if (ch.length) {
+    const card = add(ch.map(c => `<div style="flex:1;text-align:center"><span style="display:block;font-weight:800;font-size:60px;line-height:1.1;direction:ltr;unicode-bidi:plaintext;white-space:nowrap">${esc(c.v)}</span>`
+      + `<span style="display:block;font-weight:700;font-size:30px;color:var(--muted);margin-top:6px;white-space:nowrap">${esc(c.k)}</span></div>`)
+      .join(`<div style="width:2px;background:rgba(255,255,255,.14)"></div>`),
+      {left: "80px", right: "80px", top: px(bottom(h) + 26), display: "flex", padding: "22px 10px 20px", borderRadius: "22px",
+       background: "color-mix(in srgb,var(--bg1) 80%,transparent)", backdropFilter: "blur(10px)", borderTop: "5px solid var(--accent)", boxShadow: "0 20px 50px rgba(0,0,0,.5)"}, L);
+    for (let i = 0; i < 12 && bottom(card) > LIM.y1 - 10; i++) {     // keep the card in: shrink the headline above it
+      h.style.transform = `scale(${1 - .05 * (i + 1)})`; h.style.transformOrigin = "top center";
+      card.style.top = px(h.offsetTop + h.offsetHeight * (1 - .05 * (i + 1)) + 26);
+    }
+  }
+  mark(1600);
+}
+</script>

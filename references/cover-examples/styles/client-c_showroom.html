@@ -1,0 +1,33 @@
+<!-- Client C cover idea «المعرض» (showroom): she presents the car at its launch. The scene = the brand's real launch stage
+     (media "stage": Client C's light-grid hall); on top the claim slams in with an outline echo trail (line1 huge, line2 in a turned
+     yellow tag), the eyebrow between two thin rules; her smile under it, the real car in front of her on the lit floor with its
+     reflection. For product / launch reels. -->
+<script>
+function build() {
+  scene((C.media || {}).stage, {dim: .3, tint: .25, vig: .85, glow: .55});
+  add("", {left: 0, right: 0, top: 0, height: "420px", background: "linear-gradient(var(--bg) 15%,rgba(0,0,0,0))"});
+  let y = LIM.y0;
+  if (C.eyebrow) { const e = add(`<span class="line" style="display:inline-flex;align-items:center;gap:22px;color:var(--accent);font-weight:800;font-size:46px;white-space:nowrap">`
+      + `<i style="width:80px;height:3px;background:var(--accent)"></i>${esc(C.eyebrow)}<i style="width:80px;height:3px;background:var(--accent)"></i></span>`,
+    {left: "80px", right: "80px", top: px(y), textAlign: "center"}, L); fit(e, 920); y = bottom(e) + 6; }
+  const hb = {left: "80px", right: "80px", textAlign: "center", fontWeight: 900, fontSize: "170px", lineHeight: 1.15};
+  ghost(C.line1 || "", {...hb, top: px(y - 40), opacity: .2}, "var(--accent)", 2);            // the echo trail of the slam, fading up
+  ghost(C.line1 || "", {...hb, top: px(y - 20), opacity: .42}, "var(--accent)", 3);
+  const n = add(`<span class="line">${marked(C.line1 || "")}</span>`, {...hb, top: px(y), textShadow: "0 18px 40px rgba(0,0,0,.6)"}, L);
+  fit(n, 920);
+  let last = n;
+  if (C.line2) last = add(`<span class="tag line" style="background:var(--accent);color:var(--accentInk);font-size:76px;line-height:1.25;padding:0 28px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5)">${esc(C.line2)}</span>`,
+    {left: 0, right: 0, top: px(bottom(n) - 24), textAlign: "center", transform: "rotate(-3deg)"}, L);
+  img(C.cut.src, {...place(C.cut, 300, 540, bottom(last) + 210), filter: "contrast(1.05) saturate(1.02) drop-shadow(0 20px 30px rgba(0,0,0,.6))"});
+  add("", {left: 0, right: 0, top: px(FACE.chin + 120), bottom: 0, background: "linear-gradient(rgba(0,0,0,0),var(--bg) 45%)"});
+  if (C.product) {
+    const w = 900, h = w * C.product.h / C.product.w, py = Math.min(LIM.y1 - h, FACE.chin + 40);
+    add("", {left: 0, right: 0, top: px(py - 60), height: px(h + 260), background: "radial-gradient(50% 40% at 50% 55%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 72%)"});
+    img(C.product.src, {left: px(540 - w / 2), top: px(py), width: px(w), filter: "drop-shadow(0 22px 26px rgba(0,0,0,.7))"});
+    img(C.product.src, {left: px(540 - w / 2), top: px(py + h - 6), width: px(w), transform: "scaleY(-1)", opacity: .16,
+      WebkitMaskImage: "linear-gradient(to top,#000,transparent 55%)", maskImage: "linear-gradient(to top,#000,transparent 55%)"});
+    add("", {left: "160px", right: "160px", top: px(py + h - 4), height: "3px", background: "linear-gradient(90deg,transparent,var(--accent),transparent)", opacity: .8});
+  }
+  mark(1610);
+}
+</script>

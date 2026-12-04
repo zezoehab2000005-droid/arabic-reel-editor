@@ -1,0 +1,45 @@
+{
+ "_about": "Brand / Place: speaker opens and closes, the middle is B-roll of the place/product with captions over it, feature cards, logo outro. Factories, travel, shops. Refs R09 R14. (A style is a MENU item: scenes may use others; see references/motion-styles.md)",
+ "_title": "Brand / Place: مكان ومنتج",
+ "_desc": "المتكلم بيفتح ويقفل، والنص B-roll للمكان أو المنتج والكابشن فوقه، مع كروت مميزات (الجودة / السعر / السرعة) وlogo outro.",
+ "_when": "مصانع، سياحة، محلات، خدمات واقعية فيها حاجة تتصوّر.",
+ "captions": {
+  "look": "clean",
+  "maxWords": 4,
+  "size": 62,
+  "overCards": true
+ },
+ "zoom": {
+  "snap": 1.08
+ },
+ "max_gap": 5.0,
+ "max_transitions": 3,
+ "grain": 1,
+ "sfx_density": 0.8,
+ "sfx_gain_db": {
+  "whoosh": -13,
+  "pop": -15,
+  "impact": -10,
+  "tick": -17,
+  "ui": -15,
+  "riser": -16
+ },
+ "preferred_beats": [
+  "title",
+  "broll",
+  "chips",
+  "lowerthird",
+  "cta"
+ ],
+ "card_every_s": [
+  3,
+  6
+ ],
+ "sound": {
+  "density": "normal",
+  "bed": "none",
+  "bed_gain_db": -40,
+  "master_db": -2,
+  "_note": "2026-10-06 sound audit: calmer corporate styles sit 2 dB under the v1.0 tier targets (Locanda's own past reels are 3-6 dB subtler than the new references)"
+ }
+}

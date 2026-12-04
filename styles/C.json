@@ -1,0 +1,44 @@
+{
+ "_about": "Tech Explainer: speaker plus floating screens/UI/logos, 3D glow hook, fast flash transitions. Tech, AI, trading, digital marketing. Refs R05 R08 R11. (A style is a MENU item: scenes may use others; see references/motion-styles.md)",
+ "_title": "Tech Explainer: شاشات وتطبيقات",
+ "_desc": "المتكلم وقدامه شاشات وUI ولوجوهات منصات عايمة، وهوك 3D بـ glow، وقطعات flash سريعة (حدث كل 3-5 ثواني). كابشن clean من 3 كلمات.",
+ "_when": "تكنولوجيا، AI، تداول، تسويق رقمي، شرح أدوات وتطبيقات.",
+ "captions": {
+  "look": "clean",
+  "maxWords": 3,
+  "size": 66,
+  "overCards": false
+ },
+ "zoom": {
+  "snap": 1.12
+ },
+ "max_gap": 4.0,
+ "max_transitions": 5,
+ "grain": 1,
+ "sfx_density": 1.0,
+ "sfx_gain_db": {
+  "whoosh": -11,
+  "pop": -14,
+  "impact": -8,
+  "tick": -15,
+  "ui": -13,
+  "riser": -14
+ },
+ "preferred_beats": [
+  "title",
+  "broll",
+  "custom",
+  "counter",
+  "chips",
+  "cta"
+ ],
+ "card_every_s": [
+  3,
+  5
+ ],
+ "sound": {
+  "density": "rich",
+  "bed": "none",
+  "bed_gain_db": -40
+ }
+}

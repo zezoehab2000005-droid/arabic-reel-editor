@@ -1,0 +1,17 @@
+<!-- Client E cover style depth: C one giant word behind the speaker, the rest of the headline under him. From the Client E Trial board (06_render/cover/styles/_board_all.jpg). -->
+<script>
+function build() {
+  stage();
+  const big = C.big || keys[0] || C.line1;
+  const g = add(`<span class="line">${esc(big)}</span>`, {left: "80px", right: "80px", top: "330px", textAlign: "center", fontWeight: 900,
+    fontSize: "280px", lineHeight: 1, color: "var(--accent)"}, L); fit(g, 920);
+  img(C.cut.src, {...place(C.cut, 330, 560, 790), filter: "brightness(1.06) contrast(1.06) drop-shadow(0 16px 26px rgba(0,0,0,.4))"});
+  fade(1080, .95);
+  const rest = [C.line1, C.line2].filter(x => x && !strip(x).split(" ").includes(strip(big)) && strip(x) !== strip(big));
+  const r = add(lines(...(rest.length ? rest.slice(0, 1) : [C.line2])), {left: "80px", right: "80px", top: "1200px", textAlign: "center",
+    fontWeight: 900, fontSize: "140px", lineHeight: 1.1}, L); fit(r, 920);
+  if (C.eyebrow) add(`<span style="display:inline-block;border:3px solid var(--accent);color:var(--accent);font-weight:800;font-size:50px;padding:2px 34px 8px;border-radius:999px">${esc(C.eyebrow)}</span>`,
+    {left: "80px", right: "80px", top: px(r.offsetTop + r.offsetHeight + 24), textAlign: "center"}, L);
+  mark(1560);
+}
+</script>

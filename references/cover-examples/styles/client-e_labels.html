@@ -1,0 +1,21 @@
+<!-- Client E cover style labels: E the speaker big, the headline as stacked turned labels. From the Client E Trial board (06_render/cover/styles/_board_all.jpg). -->
+<script>
+function build() {
+  speaker(480, 560, 260, "brightness(.92) contrast(1.1)");
+  fade(860, .88);
+  add("", {left: 0, right: 0, top: 0, height: "300px", background: "linear-gradient(var(--bg),rgba(0,0,0,0))"});
+  const tags = [];
+  if (C.eyebrow) tags.push([C.eyebrow, "background:var(--bg);border:3px solid var(--accent);color:var(--accent)", 70, 1.5]);
+  if (C.line1) tags.push([C.line1, "background:#fff;color:#0b0b0b", 84, -2.5]);
+  if (C.line2) tags.push([C.line2, "background:var(--accent);color:var(--accentInk)", 116, -1.5]);
+  let y = 1000 - (tags.length - 2) * 120;
+  for (const [t, css, sz, rot] of tags) {
+    const e = add(`<span class="tag line" style="${css};font-size:${sz}px;line-height:1.2;padding:${EN ? "10px 28px 4px" : "0 28px 24px"}">${esc(t)}</span>`,
+      {[side]: "90px", top: px(y), transform: `rotate(${rot * sgn}deg)`, transformOrigin: side + " center"}, L);
+    fit(e, 900); y += e.offsetHeight + 14;
+  }
+  if (C.sub) add(esc(C.sub), {[side]: "90px", [other]: "80px", top: px(y + 20), textAlign: side, fontWeight: 700, fontSize: "40px",
+    color: "rgba(255,255,255,.8)"}, L);
+  mark(1580);
+}
+</script>

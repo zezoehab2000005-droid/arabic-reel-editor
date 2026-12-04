@@ -1,0 +1,11 @@
+# Exact versions that work on Ziad's PC (Python 3.12, Windows x64). Used offline by setup_laptop.ps1.
+faster-whisper==1.2.1
+ctranslate2==4.8.2
+av==18.1.0
+tokenizers==0.23.2
+huggingface_hub==1.33.0
+onnxruntime==1.30.0
+opencv-python==5.0.0.93
+numpy==2.5.3
+pillow==12.3.0
+playwright==1.63.0

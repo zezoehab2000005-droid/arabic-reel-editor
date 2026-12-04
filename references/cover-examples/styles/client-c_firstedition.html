@@ -1,0 +1,27 @@
+<!-- Client C cover idea «أول إصدار» (the real badge): the brand's own close-up on top (media "badge": Client C's engraved «أول إصدار»
+     sill plate), the car's real red rear glowing at the bottom (media "rear"), she rises between them with her shoulders; under
+     her the eyebrow between two thin rules and the claim in two lines (line2 in the accent). Nothing drawn on the photos.
+     For brand / edition stories. -->
+<script>
+function build() {
+  add("", {inset: 0, background: "var(--bg)"});
+  const md = C.media || {};
+  if (md.rear) { scene(md.rear, {top: 1000, height: 920, dim: .3, tint: .2, vig: .5});
+    add("", {left: 0, right: 0, top: "1000px", height: "300px", background: "linear-gradient(var(--bg),rgba(0,0,0,0))"}); }
+  if (md.badge) {
+    img(md.badge.src, {left: 0, top: "120px", width: "1080px", height: "720px", objectFit: "cover", objectPosition: md.badge.pos || "50% 50%",
+      filter: "brightness(.9) contrast(1.1) saturate(1.1)"});
+    add("", {left: 0, right: 0, top: "120px", height: "200px", background: "linear-gradient(var(--bg),rgba(0,0,0,0))"});
+    add("", {left: 0, right: 0, top: "560px", height: "280px", background: "linear-gradient(rgba(0,0,0,0),var(--bg))"});
+  } else stage();
+  const sp = img(C.cut.src, {...place(C.cut, 290, 540, 740), filter: "contrast(1.05) drop-shadow(0 -6px 30px rgba(0,0,0,.6))"});
+  fadeOut(sp, FACE.chin + 20, FACE.chin + 230);
+  add("", {left: 0, right: 0, top: px(FACE.chin - 20), height: "420px", background: "radial-gradient(60% 50% at 50% 45%,rgba(0,0,0,.78),transparent 75%)"});
+  const h = add((C.eyebrow ? `<div style="display:flex;align-items:center;justify-content:center;gap:22px;font-weight:800;font-size:46px;color:var(--accent);white-space:nowrap;margin-bottom:4px">`
+      + `<i style="flex:0 0 90px;height:3px;background:var(--accent)"></i><span>${esc(C.eyebrow)}</span><i style="flex:0 0 90px;height:3px;background:var(--accent)"></i></div>` : "")
+      + `<span class="line" style="font-size:150px;line-height:1.1">${marked(C.line1 || "")}</span><span class="line" style="font-size:108px;line-height:1.15;color:var(--accent)">${esc(C.line2 || "")}</span>`,
+    {left: "80px", right: "80px", top: px(FACE.chin + 10), textAlign: "center", fontWeight: 900, textShadow: "0 10px 30px rgba(0,0,0,.7)"}, L);
+  fitBox(h, 920);
+  mark(1610);
+}
+</script>

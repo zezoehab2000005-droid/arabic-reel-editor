@@ -1,0 +1,310 @@
+{
+ "title": "v0.3 demo - anchors, sunburst, orbit, panel, mask text, speaker window",
+ "style": "A",
+ "brand": "03_plan/brand.json",
+ "takes": [
+  {
+   "a": 0.28,
+   "b": 6.7
+  },
+  {
+   "a": 6.7,
+   "b": 9.95
+  },
+  {
+   "a": 10.05,
+   "b": 13.45
+  },
+  {
+   "a": 13.5,
+   "b": 16.7
+  },
+  {
+   "a": 17.28,
+   "b": 19.67
+  }
+ ],
+ "captions": {
+  "look": "clean",
+  "maxWords": 3,
+  "maxChars": 18,
+  "fixes": {
+   "إزاي": "ازاي"
+  }
+ },
+ "sound": {
+  "density": "rich",
+  "bed": "none",
+  "bed_gain_db": -40
+ },
+ "beats": [
+  {
+   "t": 0.15,
+   "dur": 2.4,
+   "type": "title",
+   "text": "إعلان *فاشل* ؟"
+  },
+  {
+   "t": "@أول",
+   "until": "@تاني",
+   "type": "scene",
+   "bg": "sunburst",
+   "halftone": "bottom",
+   "particles": {
+    "n": 24,
+    "kind": "spark"
+   },
+   "camera": {
+    "from": 1.0,
+    "to": 1.12
+   },
+   "out": "whip",
+   "items": [
+    {
+     "id": "bu",
+     "shape": "burst",
+     "w": 980,
+     "fill": "pop",
+     "x": 540,
+     "y": 930,
+     "at": 0.05,
+     "in": "spin",
+     "idle": "spin",
+     "opacity": 0.9,
+     "bleed": true
+    },
+    {
+     "id": "t1",
+     "text": "خطوط *كتير*",
+     "x": 540,
+     "y": 930,
+     "size": 210,
+     "w": 900,
+     "on": "@خطوط",
+     "in": "slam",
+     "fx": "shadow",
+     "sub": "في نفس الإعلان"
+    },
+    {
+     "id": "sc",
+     "scribble": "underline",
+     "x": 540,
+     "y": 1090,
+     "w": 640,
+     "h": 90,
+     "on": "@كتير",
+     "color": "ink"
+    }
+   ]
+  },
+  {
+   "t": "@تاني",
+   "until": "@تالت",
+   "type": "scene",
+   "bg": "spot",
+   "vignette": true,
+   "spot": [
+    50,
+    40
+   ],
+   "camera": {
+    "from": 1.0,
+    "to": 1.08,
+    "ry": -8,
+    "rx": 4
+   },
+   "items": [
+    {
+     "id": "t2",
+     "text": "عناصر *كتير*",
+     "x": 540,
+     "y": 400,
+     "size": 190,
+     "w": 900,
+     "in": "zoomblur",
+     "fx": "metal",
+     "at": 0.05
+    },
+    {
+     "id": "or",
+     "orbit": [
+      "phone",
+      "chart",
+      "bubble",
+      "camera",
+      "megaphone",
+      "document"
+     ],
+     "x": 540,
+     "y": 1000,
+     "r": 250,
+     "size": 170,
+     "on": "@عناصر",
+     "turns": 0.35
+    },
+    {
+     "id": "pn",
+     "panel": {
+      "title": "الإعلان",
+      "rows": [
+       {
+        "icon": "cross",
+        "text": "لوجو",
+        "tag": "1"
+       },
+       {
+        "icon": "cross",
+        "text": "صورة",
+        "tag": "2"
+       },
+       {
+        "icon": "cross",
+        "text": "نص",
+        "tag": "3"
+       }
+      ]
+     },
+     "x": 540,
+     "y": 960,
+     "w": 580,
+     "at": 0.4,
+     "in": "rise",
+     "tilt": {
+      "ry": -10
+     }
+    }
+   ]
+  },
+  {
+   "t": "@تالت",
+   "until": "@ورابع",
+   "type": "scene",
+   "bg": "paper",
+   "light": true,
+   "halftone": "bottom",
+   "camera": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "items": [
+    {
+     "id": "im",
+     "img": "04_assets/shot.png",
+     "frame": "tape",
+     "x": 540,
+     "y": 760,
+     "w": 560,
+     "h": 720,
+     "rot": -5,
+     "at": 0.15,
+     "in": "drop"
+    },
+    {
+     "id": "t3",
+     "text": "اللوجو *صغير*",
+     "x": 540,
+     "y": 1230,
+     "size": 150,
+     "w": 900,
+     "sync": true,
+     "in": "mask"
+    },
+    {
+     "id": "sc2",
+     "scribble": "circle",
+     "x": 540,
+     "y": 1240,
+     "w": 760,
+     "h": 250,
+     "on": "@صغير",
+     "color": "pop"
+    }
+   ]
+  },
+  {
+   "t": "@ورابع",
+   "until": "@النتيجة",
+   "type": "scene",
+   "bg": "grid",
+   "vignette": true,
+   "camera": {
+    "from": 1.0,
+    "to": 1.16,
+    "ry": -10,
+    "rx": 6
+   },
+   "items": [
+    {
+     "id": "t4",
+     "text": "اقتل\n*التباين*",
+     "x": 540,
+     "y": 800,
+     "size": 260,
+     "w": 900,
+     "sync": true,
+     "in": "mask",
+     "fx": "shadow"
+    },
+    {
+     "id": "br",
+     "shape": "bracket",
+     "w": 820,
+     "h": 520,
+     "x": 540,
+     "y": 820,
+     "fill": "accent",
+     "at": 0.05,
+     "in": "fade",
+     "bleed": true
+    },
+    {
+     "id": "cn",
+     "counter": {
+      "to": 100,
+      "suffix": "%",
+      "dur": 1.0
+     },
+     "x": 540,
+     "y": 1110,
+     "size": 160,
+     "on": "@عشان",
+     "in": "slam",
+     "fx": "outline"
+    }
+   ]
+  },
+  {
+   "t": "@النتيجة",
+   "dur": 2.25,
+   "type": "scene",
+   "bg": "none",
+   "out": "none",
+   "items": [
+    {
+     "id": "t5",
+     "text": "محدش *هيفهمه*",
+     "x": 540,
+     "y": 420,
+     "size": 170,
+     "w": 900,
+     "on": "@محدش",
+     "in": "zoomblur",
+     "fx": "metal"
+    }
+   ]
+  }
+ ],
+ "speaker": [
+  {
+   "t": 16.35,
+   "mode": "window",
+   "x": 540,
+   "y": 1060,
+   "w": 600,
+   "h": 800,
+   "r": 56,
+   "dur": 0.5
+  }
+ ],
+ "outro_hold": 0.0
+}
